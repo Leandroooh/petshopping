@@ -1,69 +1,63 @@
-# React + TypeScript + Vite
+# 🛒 Shopping Cart
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Este é um projeto de **carrinho de compras** desenvolvido com **React + TypeScript**, utilizando **Vite** como bundler e estilizado com **TailwindCSS**.  
+O objetivo é simular a lógica de um e-commerce simples, com funcionalidades de **adicionar, remover e calcular o total de produtos no carrinho**.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Tecnologias utilizadas
 
-## Expanding the ESLint configuration
+- [Vite](https://vitejs.dev/) ⚡  
+- [pnpm](https://pnpm.io/) 📦  
+- [React](https://reactjs.org/) ⚛️  
+- [Biome](https://biomejs.dev/) ✨  
+- [TypeScript](https://www.typescriptlang.org/) 🟦
+- [ShadCN](https://ui.shadcn.com/) 🛎
+- [TailwindCSS](https://tailwindcss.com/) 🎨  
+- [React Context API](https://reactjs.org/docs/context.html) 🌐  
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 📦 Funcionalidades
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+✅ Adicionar produtos ao carrinho  
+✅ Interface responsiva e moderna  
+✅ Persistência simulada via `db.json`  
+✅ Cálculo automático do **subtotal** e **total**  
+✅ Remover produtos ou diminuir quantidade  
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+## 🧠 Estrutura do projeto
+
+```bash
+PetShopping/
+├── src/
+│   ├── components/   # Componentes reutilizáveis
+│   ├── contexts/     # Context API (estado global do carrinho)
+│   ├── pages/        # Páginas principais da aplicação
+│   ├── styles/       # Estilos globais
+│   └── App.tsx       # Componente raiz
+├── db.json           # Simulação de banco de dados
+├── index.html
+├── package.json
+├── vite.config.ts
+└── tsconfig.json
 ```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
+1. **Clone o repositório**
+   ```bash
+    git clone https://github.com/Leandroooh/petshopping.git
+   ```
+2. **Inicie o servidor de Desenvolvimento**
+   ```bash
+    pnpm run dev
+   ```
+3. **Inicie o Json-Server ( FakeAPI )**
+   ```bash
+    json-server db.json
+   ```
+4. **Acesse o Site através da URL**
+   ```bash
+    http://localhost:5173
+   ```
